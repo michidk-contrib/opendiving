@@ -166,9 +166,8 @@ handles for `read_logbook_import`, then `apply_logbook_import` or `discard_logbo
 ## Importing dives
 
 A key with `import:write` and `files:write` can bring dives in with one request, applied at once and
-with no review. The iOS app imports what it downloads from a dive computer this way, and
-[garmin2opendiving](https://github.com/michidk/garmin2opendiving), a separate project, uses it to
-bring in new dives from Garmin Connect on a schedule:
+with no review — the way the iOS app imports what it downloads from a dive computer, and the way
+[garmin2opendiving](https://github.com/michidk/garmin2opendiving) imports dives from Garmin Connect:
 
 ```bash
 curl -X POST -H "Authorization: Bearer $KEY" -H "Idempotency-Key: $(uuidgen)" \
