@@ -181,6 +181,10 @@ not the account has an import waiting for a review, and holds no file on the ser
 the import history like any other. Without `apply=true` the upload is held for a review instead,
 one per account at a time, which the web app or the iOS app finishes.
 
+[garmin2opendiving](https://github.com/michidk/garmin2opendiving), a separate project, is a
+tool built on this request: it checks Garmin Connect on a schedule and imports each new dive's
+original FIT file, with a key holding these two scopes.
+
 **Keep one `Idempotency-Key` for one set of files, and send it again when you retry.** A repeat under
 the key writes nothing and answers the import the first request made; it is a `409` while the first
 is still running, and a `410` once that import has been deleted or has expired. A request that was
