@@ -166,7 +166,9 @@ handles for `read_logbook_import`, then `apply_logbook_import` or `discard_logbo
 ## Importing dives
 
 A key with `import:write` and `files:write` can bring dives in with one request, applied at once and
-with no review — the way the iOS app imports what it downloads from a dive computer:
+with no review. The iOS app imports what it downloads from a dive computer this way, and
+[garmin2opendiving](https://github.com/michidk/garmin2opendiving), a separate project, uses it to
+bring in new dives from Garmin Connect on a schedule:
 
 ```bash
 curl -X POST -H "Authorization: Bearer $KEY" -H "Idempotency-Key: $(uuidgen)" \
@@ -180,10 +182,6 @@ whether it is new, modified, unchanged or skipped and why. It never waits — it
 not the account has an import waiting for a review, and holds no file on the server — and it is in
 the import history like any other. Without `apply=true` the upload is held for a review instead,
 one per account at a time, which the web app or the iOS app finishes.
-
-[garmin2opendiving](https://github.com/michidk/garmin2opendiving), a separate project, is a
-tool built on this request: it checks Garmin Connect on a schedule and imports each new dive's
-original FIT file, with a key holding these two scopes.
 
 **Keep one `Idempotency-Key` for one set of files, and send it again when you retry.** A repeat under
 the key writes nothing and answers the import the first request made; it is a `409` while the first
