@@ -235,8 +235,6 @@ Separate projects, maintained by their own authors:
 - **[garmin2opendiving](https://github.com/michidk/garmin2opendiving)** — checks Garmin Connect on
   a schedule and imports each new dive's original FIT file, through the
   [one-request import](docs/api-access.md#importing-dives).
-- **[divejson-rs](https://github.com/michidk/divejson-rs)** — reads, writes and validates
-  DiveJSON, the format OpenDiving exports, in Rust.
 
 ## What is in this repository
 
