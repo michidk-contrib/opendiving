@@ -228,6 +228,16 @@ Honest answers to "why not X":
   should live. OpenDiving reads their exports, and a file you upload to a dive stays with it
   forever, so switching computers never splits your history.
 
+## Related projects
+
+Separate projects, maintained by their own authors:
+
+- **[garmin2opendiving](https://github.com/michidk/garmin2opendiving)** — checks Garmin Connect on
+  a schedule and imports each new dive's original FIT file, through the
+  [one-request import](docs/api-access.md#importing-dives).
+- **[divejson-rs](https://github.com/michidk/divejson-rs)** — reads, writes and validates
+  DiveJSON, the format OpenDiving exports, in Rust.
+
 ## What is in this repository
 
 The install, and the documentation for running it. Three files —
